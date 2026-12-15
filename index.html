@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#070a0d">
+<title>AI GARAGE | NEXUS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#070a0d;
+ --panel:#10171d;
+ --green:#b7ff3c;
+ --cyan:#00e5ff;
+ --muted:#75828c;
+ --line:rgba(183,255,60,.15);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:#f3f7f9;
+ font-family:Inter,Arial,sans-serif;
+ padding:22px 18px 110px;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 30%,rgba(0,229,255,.07),transparent 55%),
+ radial-gradient(ellipse at 80% 75%,rgba(183,255,60,.045),transparent 45%);
+ z-index:-1;
+}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+ font-family:Orbitron,sans-serif;font-weight:800;
+ font-size:19px;letter-spacing:2px;
+}
+.logo span{color:var(--green);text-shadow:0 0 15px #b7ff3c66}
+.profile{
+ width:39px;height:39px;border:1px solid #38434a;
+ border-radius:12px;display:grid;place-items:center;
+ color:var(--green);background:#121a20;
+}
+.overline{
+ font-family:Orbitron,sans-serif;font-size:9px;
+ letter-spacing:3px;color:var(--cyan);
+ margin-top:35px;
+}
+h1{
+ font-family:Orbitron,sans-serif;font-size:25px;
+ margin:10px 0 5px;letter-spacing:-1px;
+}
+.subtitle{font-size:12px;color:var(--muted)}
+.carbox{
+ position:relative;margin-top:25px;
+ border:1px solid rgba(0,229,255,.22);
+ border-radius:20px;overflow:hidden;
+ background:linear-gradient(145deg,#17232b,#0b1015 75%);
+ box-shadow:0 0 30px #00e5ff0a,inset 0 0 30px #00e5ff08;
+}
+.carbox:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(transparent 65%,rgba(0,229,255,.06));
+ pointer-events:none;
+}
+.carhead{
+ padding:17px 17px 0;display:flex;
+ justify-content:space-between;align-items:center;
+}
+.small{
+ font-family:Orbitron,sans-serif;font-size:9px;
+ color:var(--muted);letter-spacing:2px;
+}
+.online{
+ color:var(--green);font-size:9px;
+ letter-spacing:1px;
+}
+.carimage{
+ width:100%;height:205px;object-fit:contain;
+ padding:5px 7px;position:relative;
+ filter:drop-shadow(0 10px 18px #00d9ff22);
+}
+.carname{padding:0 18px 18px}
+.carname h2{
+ font-family:Orbitron,sans-serif;font-size:18px;margin:0;
+}
+.carname p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.carfoot{
+ border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;
+ padding:13px 18px;font-size:10px;color:var(--muted);
+}
+.carfoot strong{color:var(--green)}
+.sectiontitle{
+ font-family:Orbitron,sans-serif;font-size:12px;
+ letter-spacing:2px;margin:28px 0 14px;
+}
+.metrics{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:11px;
+}
+.metric{
+ background:linear-gradient(145deg,#141d23,#0c1217);
+ border:1px solid #28343c;border-radius:15px;
+ padding:16px;position:relative;overflow:hidden;
+}
+.metric:after{
+ content:"";position:absolute;right:-20px;top:-25px;
+ width:70px;height:70px;border-radius:50%;
+ background:#b7ff3c0b;filter:blur(15px);
+}
+.metric .tag{
+ color:var(--muted);font-size:9px;letter-spacing:1.5px;
+}
+.metric .value{
+ font-family:Orbitron,sans-serif;font-size:22px;
+ margin-top:12px;
+}
+.metric .unit{font-size:10px;color:var(--muted)}
+.metric .good{font-size:10px;color:var(--green);margin-top:7px}
+.ai{
+ margin-top:22px;padding:18px;
+ border:1px solid rgba(0,229,255,.25);
+ border-radius:17px;
+ background:linear-gradient(120deg,#10232a,#11191e);
+ position:relative;overflow:hidden;
+}
+.ai:after{
+ content:"";position:absolute;right:-35px;top:-35px;
+ width:120px;height:120px;border-radius:50%;
+ border:1px solid #00e5ff22;
+ box-shadow:0 0 30px #00e5ff15;
+}
+.aihead{display:flex;justify-content:space-between;align-items:center}
+.aihead strong{
+ font-family:Orbitron,sans-serif;font-size:13px;color:var(--cyan);
+}
+.ai p{font-size:12px;color:#a6b5bd;line-height:1.7}
+.ai button{
+ border:1px solid var(--cyan);border-radius:9px;
+ color:var(--cyan);background:#00e5ff0c;
+ padding:12px 17px;font-size:11px;font-weight:700;
+ letter-spacing:1px;
+}
+.ai button:active{background:#00e5ff25}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:rgba(7,10,13,.94);backdrop-filter:blur(20px);
+ border-top:1px solid #26333b;
+ display:flex;justify-content:space-around;
+ padding:13px 5px 25px;z-index:5;
+}
+.bottom button{
+ border:0;background:none;color:#71818a;
+ font-size:9px;letter-spacing:.5px;
+ display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.bottom button span{font-size:20px}
+.bottom button.active{color:var(--green)}
+.bottom button.active span{text-shadow:0 0 13px var(--green)}
+.toast{
+ position:fixed;bottom:95px;left:50%;
+ transform:translateX(-50%) translateY(15px);
+ opacity:0;pointer-events:none;
+ background:#17252b;border:1px solid var(--cyan);
+ color:white;padding:12px 17px;border-radius:10px;
+ font-size:11px;transition:.3s;z-index:10;
+ white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:700px){
+ body{max-width:900px;margin:auto;padding-top:40px}
+ .carimage{height:320px}
+ .metrics{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="logo">AI <span>GARAGE</span></div>
+ <div class="profile">◈</div>
+</header>
+
+<div class="overline">SYSTEM ONLINE / 001</div>
+<h1>WELCOME BACK.</h1>
+<div class="subtitle">Твой автомобиль. Твоя цифровая экосистема.</div>
+
+<section class="carbox">
+ <div class="carhead">
+  <span class="small">VEHICLE PROFILE</span>
+  <span class="online">● CONNECTED</span>
+ </div>
+ <img class="carimage"
+ src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=1000"
+ alt="Vehicle">
+ <div class="carname">
+  <h2>TOYOTA CAMRY</h2>
+  <p>XV50 / 2017 / 2.5 AT</p>
+ </div>
+ <div class="carfoot">
+  <span>ENGINE <strong>2AR-FE</strong></span>
+  <span>ODOMETER <strong>122,057 KM</strong></span>
+ </div>
+</section>
+
+<div class="sectiontitle">◈ VEHICLE TELEMETRY</div>
+<section class="metrics">
+ <div class="metric">
+  <div class="tag">ENGINE STATUS</div>
+  <div class="value" style="color:var(--green)">98%</div>
+  <div class="good">● Норма</div>
+ </div>
+ <div class="metric">
+  <div class="tag">ODOMETER</div>
+  <div class="value">122<span class="unit">K</span></div>
+  <div class="good">KM / TOTAL</div>
+ </div>
+ <div class="metric">
+  <div class="tag">ENGINE</div>
+  <div class="value">2.5<span class="unit"> L</span></div>
+  <div class="good">2AR-FE</div>
+ </div>
+ <div class="metric">
+  <div class="tag">LAST SERVICE</div>
+  <div class="value">120<span class="unit">K</span></div>
+  <div class="good">KM / SERVICE</div>
+ </div>
+</section>
+
+<section class="ai">
+ <div class="aihead">
+  <strong>✳ AI MECHANIC</strong>
+  <span class="online">READY</span>
+ </div>
+ <p>Система готова к анализу автомобиля. Задай вопрос своему персональному AI-механику.</p>
+ <button onclick="notify('AI MECHANIC / MODULE IN DEVELOPMENT')">
+  INITIALIZE AI →
+ </button>
+</section>
+
+<div class="sectiontitle">◈ SYSTEM MODULES</div>
+<section class="metrics">
+ <div class="metric" onclick="notify('SERVICE MODULE')">
+  <div class="tag">01 / SERVICE</div>
+  <div class="value">⚙</div>
+  <div class="good">Обслуживание →</div>
+ </div>
+ <div class="metric" onclick="notify('FUEL MODULE')">
+  <div class="tag">02 / FUEL</div>
+  <div class="value">⛽</div>
+  <div class="good">Заправки →</div>
+ </div>
+ <div class="metric" onclick="notify('ANALYTICS MODULE')">
+  <div class="tag">03 / DATA</div>
+  <div class="value">⌁</div>
+  <div class="good">Аналитика →</div>
+ </div>
+ <div class="metric" onclick="notify('GARAGE MODULE')">
+  <div class="tag">04 / GARAGE</div>
+  <div class="value">◇</div>
+  <div class="good">Мой гараж →</div>
+ </div>
+</section>
+
+<nav class="bottom">
+ <button class="active" onclick="nav(this,'GARAGE')">
+  <span>⌂</span>GARAGE
+ </button>
+ <button onclick="nav(this,'AI MECHANIC')">
+  <span>✳</span>AI
+ </button>
+ <button onclick="nav(this,'SERVICE')">
+  <span>⚙</span>SERVICE
+ </button>
+ <button onclick="nav(this,'ANALYTICS')">
+  <span>⌁</span>DATA
+ </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function notify(message){
+ const t=document.getElementById('toast');
+ t.textContent=message;
+ t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2200);
+}
+function nav(el,name){
+ document.querySelectorAll('.bottom button')
+ .forEach(b=>b.classList.remove('active'));
+ el.classList.add('active');
+ notify(name+' / MODULE');
+}
+</script>
+</body>
+</html>
