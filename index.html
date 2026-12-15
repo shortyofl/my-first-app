@@ -1,299 +1,475 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#070a0d">
-<title>AI GARAGE | NEXUS</title>
+<meta name="theme-color" content="#070a0e">
+<title>AI GARAGE NEXUS</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root{
- --bg:#070a0d;
- --panel:#10171d;
- --green:#b7ff3c;
- --cyan:#00e5ff;
- --muted:#75828c;
- --line:rgba(183,255,60,.15);
+ --bg:#070a0e;--panel:#111820;--green:#b7ff3c;
+ --cyan:#00e5ff;--muted:#84919d;--line:#26343e;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:#f3f7f9;
+ margin:0;background:var(--bg);color:#f3f7fa;
  font-family:Inter,Arial,sans-serif;
- padding:22px 18px 110px;
- overflow-x:hidden;
+ padding:20px 17px 110px;min-height:100vh;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:radial-gradient(ellipse at 50% 30%,rgba(0,229,255,.07),transparent 55%),
- radial-gradient(ellipse at 80% 75%,rgba(183,255,60,.045),transparent 45%);
- z-index:-1;
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 19px Orbitron;letter-spacing:2px}
+.logo span{color:var(--green)}
+.profile{border:1px solid var(--line);padding:11px;border-radius:12px}
+.eyebrow{font:10px Orbitron;letter-spacing:2px;color:var(--cyan)}
+h1{font:700 24px Orbitron;margin:26px 0 7px}
+.muted{color:var(--muted);font-size:12px}
+.selector{
+ margin-top:23px;background:#111a21;border:1px solid #34434c;
+ padding:14px;border-radius:15px;display:flex;
+ align-items:center;justify-content:space-between;
 }
-.top{
- display:flex;justify-content:space-between;align-items:center;
+.selector small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.selector strong{display:block;margin-top:6px;font-size:15px}
+.selector button{background:none;color:var(--green);border:0;font-size:22px}
+.car{
+ margin-top:13px;border:1px solid #24515a;border-radius:20px;
+ overflow:hidden;background:linear-gradient(145deg,#17232b,#0b1116);
+ box-shadow:0 0 30px #00e5ff0a;
 }
-.logo{
- font-family:Orbitron,sans-serif;font-weight:800;
- font-size:19px;letter-spacing:2px;
-}
-.logo span{color:var(--green);text-shadow:0 0 15px #b7ff3c66}
-.profile{
- width:39px;height:39px;border:1px solid #38434a;
- border-radius:12px;display:grid;place-items:center;
- color:var(--green);background:#121a20;
-}
-.overline{
- font-family:Orbitron,sans-serif;font-size:9px;
- letter-spacing:3px;color:var(--cyan);
- margin-top:35px;
-}
-h1{
- font-family:Orbitron,sans-serif;font-size:25px;
- margin:10px 0 5px;letter-spacing:-1px;
-}
-.subtitle{font-size:12px;color:var(--muted)}
-.carbox{
- position:relative;margin-top:25px;
- border:1px solid rgba(0,229,255,.22);
- border-radius:20px;overflow:hidden;
- background:linear-gradient(145deg,#17232b,#0b1015 75%);
- box-shadow:0 0 30px #00e5ff0a,inset 0 0 30px #00e5ff08;
-}
-.carbox:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(transparent 65%,rgba(0,229,255,.06));
- pointer-events:none;
-}
-.carhead{
- padding:17px 17px 0;display:flex;
- justify-content:space-between;align-items:center;
-}
-.small{
- font-family:Orbitron,sans-serif;font-size:9px;
- color:var(--muted);letter-spacing:2px;
-}
-.online{
- color:var(--green);font-size:9px;
- letter-spacing:1px;
-}
-.carimage{
- width:100%;height:205px;object-fit:contain;
- padding:5px 7px;position:relative;
- filter:drop-shadow(0 10px 18px #00d9ff22);
-}
-.carname{padding:0 18px 18px}
-.carname h2{
- font-family:Orbitron,sans-serif;font-size:18px;margin:0;
-}
-.carname p{font-size:11px;color:var(--muted);margin:7px 0 0}
-.carfoot{
- border-top:1px solid var(--line);
- display:flex;justify-content:space-between;
- padding:13px 18px;font-size:10px;color:var(--muted);
-}
-.carfoot strong{color:var(--green)}
-.sectiontitle{
- font-family:Orbitron,sans-serif;font-size:12px;
- letter-spacing:2px;margin:28px 0 14px;
-}
-.metrics{
- display:grid;grid-template-columns:repeat(2,1fr);gap:11px;
-}
-.metric{
- background:linear-gradient(145deg,#141d23,#0c1217);
- border:1px solid #28343c;border-radius:15px;
- padding:16px;position:relative;overflow:hidden;
-}
-.metric:after{
- content:"";position:absolute;right:-20px;top:-25px;
- width:70px;height:70px;border-radius:50%;
- background:#b7ff3c0b;filter:blur(15px);
-}
-.metric .tag{
- color:var(--muted);font-size:9px;letter-spacing:1.5px;
-}
-.metric .value{
- font-family:Orbitron,sans-serif;font-size:22px;
- margin-top:12px;
-}
-.metric .unit{font-size:10px;color:var(--muted)}
-.metric .good{font-size:10px;color:var(--green);margin-top:7px}
-.ai{
- margin-top:22px;padding:18px;
- border:1px solid rgba(0,229,255,.25);
- border-radius:17px;
- background:linear-gradient(120deg,#10232a,#11191e);
+.carvisual{
+ height:205px;display:flex;align-items:center;justify-content:center;
  position:relative;overflow:hidden;
+ background:radial-gradient(ellipse,#16323b 0%,#111b22 48%,#0b1116 78%);
 }
-.ai:after{
- content:"";position:absolute;right:-35px;top:-35px;
- width:120px;height:120px;border-radius:50%;
- border:1px solid #00e5ff22;
- box-shadow:0 0 30px #00e5ff15;
+.carvisual:before{
+ content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(0deg,transparent 0 35px,#00e5ff09 36px);
 }
-.aihead{display:flex;justify-content:space-between;align-items:center}
-.aihead strong{
- font-family:Orbitron,sans-serif;font-size:13px;color:var(--cyan);
+.carvisual img{width:100%;height:100%;object-fit:contain;position:relative}
+.carvisual svg{width:92%;max-height:160px;position:relative;filter:drop-shadow(0 10px 20px #00e5ff40)}
+.carinfo{padding:16px 18px}
+.carinfo h2{font:700 18px Orbitron;margin:0}
+.carinfo p{color:var(--muted);font-size:11px;margin:8px 0}
+.carfoot{
+ border-top:1px solid var(--line);padding:14px 17px;
+ display:flex;justify-content:space-between;gap:8px;
+ font-size:10px;color:var(--muted)
 }
-.ai p{font-size:12px;color:#a6b5bd;line-height:1.7}
-.ai button{
- border:1px solid var(--cyan);border-radius:9px;
- color:var(--cyan);background:#00e5ff0c;
- padding:12px 17px;font-size:11px;font-weight:700;
- letter-spacing:1px;
+.carfoot b{color:var(--green)}
+.section{margin-top:27px}
+.heading{font:12px Orbitron;letter-spacing:2px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric,.module{
+ background:linear-gradient(145deg,#152029,#0e141a);
+ border:1px solid #293943;border-radius:15px;padding:15px;
 }
-.ai button:active{background:#00e5ff25}
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:rgba(7,10,13,.94);backdrop-filter:blur(20px);
- border-top:1px solid #26333b;
+.metric small,.module small{color:var(--muted);font-size:9px;letter-spacing:1px}
+.value{font:22px Orbitron;margin-top:13px}
+.green{color:var(--green)}
+.cyan{color:var(--cyan)}
+.module{min-height:105px;cursor:pointer}
+.module .symbol{font-size:23px;margin:10px 0}
+.module strong{font-size:12px}
+.ai{
+ padding:18px;border:1px solid #12606b;border-radius:17px;
+ background:linear-gradient(120deg,#10242a,#10171d);
+}
+.ai h3{font:13px Orbitron;color:var(--cyan)}
+.ai p{font-size:12px;color:#a8b6bd;line-height:1.6}
+.btn{
+ background:#b7ff3c;color:#10150a;border:0;border-radius:10px;
+ padding:12px 15px;font-weight:800;font-size:11px;
+}
+.btn.secondary{background:#19242c;color:var(--cyan);border:1px solid #28515b}
+.entry{
+ padding:14px;background:#111a21;border:1px solid var(--line);
+ border-radius:12px;margin-bottom:9px;
+}
+.entry strong{font-size:13px}
+.entry p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.empty{
+ text-align:center;padding:30px 15px;border:1px dashed #35434b;
+ border-radius:15px;color:var(--muted);font-size:12px;line-height:1.7;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.actions button{flex:1}
+.page{display:none}
+.page.active{display:block}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:5;
  display:flex;justify-content:space-around;
- padding:13px 5px 25px;z-index:5;
+ background:#080d12ed;backdrop-filter:blur(20px);
+ border-top:1px solid #27333c;padding:12px 3px 25px;
 }
-.bottom button{
- border:0;background:none;color:#71818a;
- font-size:9px;letter-spacing:.5px;
- display:flex;flex-direction:column;align-items:center;gap:6px;
+nav button{
+ background:none;border:0;color:#82909b;
+ font-size:9px;display:flex;flex-direction:column;
+ align-items:center;gap:6px;
 }
-.bottom button span{font-size:20px}
-.bottom button.active{color:var(--green)}
-.bottom button.active span{text-shadow:0 0 13px var(--green)}
+nav button span{font-size:20px}
+nav button.active{color:var(--green)}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;
+ z-index:10;align-items:flex-end;justify-content:center;
+}
+.modal.show{display:flex}
+.sheet{
+ width:100%;max-width:560px;background:#111a21;
+ border:1px solid #34434b;border-radius:22px 22px 0 0;
+ padding:23px 20px 35px;max-height:85vh;overflow:auto;
+}
+.sheet h2{font:16px Orbitron;margin:0 0 17px}
+.vehicle-option{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:16px;border:1px solid var(--line);border-radius:13px;
+ margin-bottom:10px;background:#17212a;color:white;
+ text-align:left;width:100%;
+}
+.vehicle-option.selected{border-color:var(--green)}
+.vehicle-option small{display:block;color:var(--muted);margin-top:5px}
+.field{margin:13px 0}
+.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}
+.field input,.field select{
+ width:100%;background:#080e13;color:white;
+ border:1px solid #34434b;border-radius:10px;padding:13px;
+}
 .toast{
- position:fixed;bottom:95px;left:50%;
- transform:translateX(-50%) translateY(15px);
- opacity:0;pointer-events:none;
- background:#17252b;border:1px solid var(--cyan);
- color:white;padding:12px 17px;border-radius:10px;
- font-size:11px;transition:.3s;z-index:10;
- white-space:nowrap;
+ position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+ background:#172a2c;border:1px solid var(--cyan);padding:12px 17px;
+ border-radius:10px;font-size:11px;z-index:20;
+ display:none;white-space:nowrap;
 }
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(min-width:700px){
- body{max-width:900px;margin:auto;padding-top:40px}
- .carimage{height:320px}
- .metrics{grid-template-columns:repeat(4,1fr)}
+ body{max-width:850px;margin:auto;padding-top:35px}
+ .carvisual{height:300px}
+ .grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 <body>
 
-<header class="top">
- <div class="logo">AI <span>GARAGE</span></div>
+<header>
+ <div class="logo">AI <span>GARAGE.</span></div>
  <div class="profile">◈</div>
 </header>
 
-<div class="overline">SYSTEM ONLINE / 001</div>
-<h1>WELCOME BACK.</h1>
-<div class="subtitle">Твой автомобиль. Твоя цифровая экосистема.</div>
+<main>
+<section id="dashboard" class="page active">
+ <div class="eyebrow">SYSTEM ONLINE / NEXUS</div>
+ <h1>MY GARAGE.</h1>
+ <div class="muted">Твоя автомобильная экосистема.</div>
 
-<section class="carbox">
- <div class="carhead">
-  <span class="small">VEHICLE PROFILE</span>
-  <span class="online">● CONNECTED</span>
+ <div class="selector" onclick="openGarage()">
+  <div>
+   <small>SELECTED VEHICLE / MY GARAGE</small>
+   <strong id="selectedName">TOYOTA CAMRY</strong>
+  </div>
+  <button>⌄</button>
  </div>
- <img class="carimage"
- src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=1000"
- alt="Vehicle">
- <div class="carname">
-  <h2>TOYOTA CAMRY</h2>
-  <p>XV50 / 2017 / 2.5 AT</p>
+
+ <div class="car">
+  <div class="carvisual" id="carVisual"></div>
+  <div class="carinfo">
+   <h2 id="carTitle">TOYOTA CAMRY</h2>
+   <p id="carSubtitle">XV50 / 2017 / 2.5 AT</p>
+   <span class="eyebrow" id="carStatus">VEHICLE PROFILE</span>
+  </div>
+  <div class="carfoot">
+   <span>ENGINE <b id="carEngine">2AR-FE</b></span>
+   <span>ODOMETER <b id="carMileage">122,057 KM</b></span>
+  </div>
  </div>
- <div class="carfoot">
-  <span>ENGINE <strong>2AR-FE</strong></span>
-  <span>ODOMETER <strong>122,057 KM</strong></span>
+
+ <div class="section">
+  <div class="heading">◈ VEHICLE DATA</div>
+  <div class="grid">
+   <div class="metric">
+    <small>ODOMETER</small>
+    <div class="value" id="mileageValue">122K</div>
+    <div class="muted">KM / TOTAL</div>
+   </div>
+   <div class="metric">
+    <small>SERVICE RECORDS</small>
+    <div class="value green" id="serviceCount">0</div>
+    <div class="muted">ENTRIES</div>
+   </div>
+   <div class="metric">
+    <small>FUEL RECORDS</small>
+    <div class="value cyan" id="fuelCount">0</div>
+    <div class="muted">ENTRIES</div>
+   </div>
+   <div class="metric">
+    <small>EXPENSES</small>
+    <div class="value" id="expenseTotal">0 ₽</div>
+    <div class="muted">TOTAL</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="section ai">
+  <h3>✳ AI MECHANIC</h3>
+  <p id="aiDescription">AI-помощник готов работать с историей выбранного автомобиля.</p>
+  <button class="btn secondary" onclick="showPage('ai')">OPEN AI MECHANIC →</button>
+ </div>
+
+ <div class="section">
+  <div class="heading">◈ SYSTEM MODULES</div>
+  <div class="grid">
+   <div class="module" onclick="showPage('service')">
+    <small>01 / SERVICE</small><div class="symbol">⚙</div><strong>Обслуживание →</strong>
+   </div>
+   <div class="module" onclick="showPage('fuel')">
+    <small>02 / FUEL</small><div class="symbol">⛽</div><strong>Заправки →</strong>
+   </div>
+   <div class="module" onclick="showPage('expenses')">
+    <small>03 / EXPENSES</small><div class="symbol">◇</div><strong>Расходы →</strong>
+   </div>
+   <div class="module" onclick="showPage('garage')">
+    <small>04 / GARAGE</small><div class="symbol">🚘</div><strong>Мой гараж →</strong>
+   </div>
+  </div>
  </div>
 </section>
 
-<div class="sectiontitle">◈ VEHICLE TELEMETRY</div>
-<section class="metrics">
- <div class="metric">
-  <div class="tag">ENGINE STATUS</div>
-  <div class="value" style="color:var(--green)">98%</div>
-  <div class="good">● Норма</div>
- </div>
- <div class="metric">
-  <div class="tag">ODOMETER</div>
-  <div class="value">122<span class="unit">K</span></div>
-  <div class="good">KM / TOTAL</div>
- </div>
- <div class="metric">
-  <div class="tag">ENGINE</div>
-  <div class="value">2.5<span class="unit"> L</span></div>
-  <div class="good">2AR-FE</div>
- </div>
- <div class="metric">
-  <div class="tag">LAST SERVICE</div>
-  <div class="value">120<span class="unit">K</span></div>
-  <div class="good">KM / SERVICE</div>
- </div>
+<section id="garage" class="page">
+ <div class="eyebrow">VEHICLE MANAGEMENT</div>
+ <h1>MY GARAGE.</h1>
+ <p class="muted">Все твои автомобили в одном пространстве.</p>
+ <div id="garageList"></div>
+ <button class="btn" style="width:100%;margin-top:10px" onclick="addVehicle()">+ ADD VEHICLE</button>
 </section>
 
-<section class="ai">
- <div class="aihead">
-  <strong>✳ AI MECHANIC</strong>
-  <span class="online">READY</span>
- </div>
- <p>Система готова к анализу автомобиля. Задай вопрос своему персональному AI-механику.</p>
- <button onclick="notify('AI MECHANIC / MODULE IN DEVELOPMENT')">
-  INITIALIZE AI →
- </button>
+<section id="service" class="page">
+ <div class="eyebrow">MAINTENANCE DATABASE</div>
+ <h1>SERVICE LOG.</h1>
+ <p class="muted">История обслуживания: <b id="serviceCar"></b></p>
+ <div id="serviceList"></div>
+ <button class="btn" onclick="addRecord('service')">+ ADD SERVICE</button>
 </section>
 
-<div class="sectiontitle">◈ SYSTEM MODULES</div>
-<section class="metrics">
- <div class="metric" onclick="notify('SERVICE MODULE')">
-  <div class="tag">01 / SERVICE</div>
-  <div class="value">⚙</div>
-  <div class="good">Обслуживание →</div>
- </div>
- <div class="metric" onclick="notify('FUEL MODULE')">
-  <div class="tag">02 / FUEL</div>
-  <div class="value">⛽</div>
-  <div class="good">Заправки →</div>
- </div>
- <div class="metric" onclick="notify('ANALYTICS MODULE')">
-  <div class="tag">03 / DATA</div>
-  <div class="value">⌁</div>
-  <div class="good">Аналитика →</div>
- </div>
- <div class="metric" onclick="notify('GARAGE MODULE')">
-  <div class="tag">04 / GARAGE</div>
-  <div class="value">◇</div>
-  <div class="good">Мой гараж →</div>
- </div>
+<section id="fuel" class="page">
+ <div class="eyebrow">FUEL DATABASE</div>
+ <h1>FUEL LOG.</h1>
+ <p class="muted">История заправок: <b id="fuelCar"></b></p>
+ <div id="fuelList"></div>
+ <button class="btn" onclick="addRecord('fuel')">+ ADD FUEL</button>
 </section>
 
-<nav class="bottom">
- <button class="active" onclick="nav(this,'GARAGE')">
-  <span>⌂</span>GARAGE
- </button>
- <button onclick="nav(this,'AI MECHANIC')">
-  <span>✳</span>AI
- </button>
- <button onclick="nav(this,'SERVICE')">
-  <span>⚙</span>SERVICE
- </button>
- <button onclick="nav(this,'ANALYTICS')">
-  <span>⌁</span>DATA
- </button>
+<section id="expenses" class="page">
+ <div class="eyebrow">FINANCIAL DATABASE</div>
+ <h1>EXPENSES.</h1>
+ <p class="muted">Расходы: <b id="expenseCar"></b></p>
+ <div id="expenseList"></div>
+ <button class="btn" onclick="addRecord('expense')">+ ADD EXPENSE</button>
+</section>
+
+<section id="ai" class="page">
+ <div class="eyebrow">ARTIFICIAL INTELLIGENCE</div>
+ <h1>AI MECHANIC.</h1>
+ <div class="ai">
+  <h3>✳ VEHICLE CONTEXT</h3>
+  <p id="aiContext"></p>
+  <p>AI-интеграция появится на следующем этапе. Пока мы готовим персональный профиль выбранного автомобиля.</p>
+ </div>
+</section>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('dashboard',this)"><span>⌂</span>GARAGE</button>
+ <button onclick="showPage('ai',this)"><span>✳</span>AI</button>
+ <button onclick="showPage('service',this)"><span>⚙</span>SERVICE</button>
+ <button onclick="showPage('expenses',this)"><span>⌁</span>DATA</button>
 </nav>
+
+<div class="modal" id="garageModal" onclick="if(event.target===this)closeModal()">
+ <div class="sheet">
+  <h2>SELECT VEHICLE</h2>
+  <div id="vehicleOptions"></div>
+  <button class="btn" style="width:100%" onclick="closeModal()">CLOSE</button>
+ </div>
+</div>
+
+<div class="modal" id="addModal" onclick="if(event.target===this)closeAdd()">
+ <div class="sheet">
+  <h2>ADD VEHICLE</h2>
+  <div class="field"><label>BRAND / MODEL</label><input id="newName" placeholder="Например, BMW 3 Series"></div>
+  <div class="field"><label>GENERATION / YEAR</label><input id="newModel" placeholder="Например, G20 / 2020"></div>
+  <div class="field"><label>ENGINE</label><input id="newEngine" placeholder="Необязательно"></div>
+  <div class="field"><label>MILEAGE (KM)</label><input id="newMileage" type="number" placeholder="Пробег"></div>
+  <button class="btn" style="width:100%" onclick="saveVehicle()">SAVE VEHICLE</button>
+ </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-function notify(message){
- const t=document.getElementById('toast');
- t.textContent=message;
- t.classList.add('show');
- setTimeout(()=>t.classList.remove('show'),2200);
+const defaultCars=[
+ {
+  id:'camry',name:'TOYOTA CAMRY',subtitle:'XV50 / 2017 / 2.5 AT',
+  engine:'2AR-FE',mileage:122057,color:'DARK GREY',
+  image:'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=1000',
+  services:[
+   {date:'История',title:'Последнее обслуживание',description:'Замена масла двигателя, частичная замена ATF, тормозной жидкости и антифриза',mileage:'120 800 км'}
+  ],fuel:[],expenses:[]
+ },
+ {
+  id:'audi',name:'AUDI A4',subtitle:'B8 / 2012–2015 / SEDAN',
+  engine:'Не указан',mileage:null,color:'WHITE',
+  image:'',services:[],fuel:[],expenses:[]
+ }
+];
+
+let cars=[];
+try{
+ cars=JSON.parse(localStorage.getItem('nexusCars'))||defaultCars;
+}catch(e){cars=defaultCars}
+let activeId=localStorage.getItem('nexusActive')||'camry';
+
+function save(){
+ localStorage.setItem('nexusCars',JSON.stringify(cars));
+ localStorage.setItem('nexusActive',activeId);
 }
-function nav(el,name){
- document.querySelectorAll('.bottom button')
- .forEach(b=>b.classList.remove('active'));
- el.classList.add('active');
- notify(name+' / MODULE');
+function current(){return cars.find(c=>c.id===activeId)||cars[0]}
+function money(n){return Number(n||0).toLocaleString('ru-RU')+' ₽'}
+function notify(t){
+ const el=document.getElementById('toast');
+ el.textContent=t;el.style.display='block';
+ setTimeout(()=>el.style.display='none',2200);
 }
+function carArtwork(car){
+ if(car.image){
+  return '<img src="'+car.image+'" alt="Vehicle">';
+ }
+ return `<svg viewBox="0 0 600 230" role="img" aria-label="White Audi A4 silhouette">
+ <defs>
+ <linearGradient id="bodypaint" x1="0" x2="0" y1="0" y2="1">
+ <stop stop-color="#fff"/><stop offset="1" stop-color="#aebbc4"/>
+ </linearGradient>
+ </defs>
+ <ellipse cx="300" cy="188" rx="235" ry="15" fill="#00e5ff" opacity=".14"/>
+ <path d="M75 151 L100 115 Q119 95 185 88 L242 48 Q264 34 313 38 L395 52 Q430 60 458 100 L510 117 Q535 127 538 151 L528 171 L70 171Z" fill="url(#bodypaint)" stroke="#d4e4e9" stroke-width="3"/>
+ <path d="M195 88 L252 52 Q270 43 309 47 L380 58 Q405 64 432 101 L190 101Z" fill="#172832" stroke="#718a96" stroke-width="3"/>
+ <path d="M317 48 L316 101 M185 107 L435 107" stroke="#738b95" stroke-width="3"/>
+ <path d="M82 142 L144 135 L137 151 L78 157Z" fill="#eafcff"/>
+ <path d="M473 126 L523 139 L527 153 L474 150Z" fill="#b7ff3c"/>
+ <circle cx="166" cy="164" r="36" fill="#080d12" stroke="#82929b" stroke-width="5"/>
+ <circle cx="166" cy="164" r="17" fill="#9cabb2"/>
+ <circle cx="440" cy="164" r="36" fill="#080d12" stroke="#82929b" stroke-width="5"/>
+ <circle cx="440" cy="164" r="17" fill="#9cabb2"/>
+ <path d="M65 171 H535" stroke="#00e5ff" stroke-width="2" opacity=".8"/>
+ </svg>`;
+}
+function render(){
+ const c=current();
+ if(!c)return;
+ document.getElementById('selectedName').textContent=c.name;
+ document.getElementById('carTitle').textContent=c.name;
+ document.getElementById('carSubtitle').textContent=c.subtitle;
+ document.getElementById('carEngine').textContent=c.engine||'Не указан';
+ document.getElementById('carMileage').textContent=c.mileage==null?'НЕ УКАЗАН':Number(c.mileage).toLocaleString('ru-RU')+' KM';
+ document.getElementById('mileageValue').textContent=c.mileage==null?'—':Math.round(c.mileage/1000)+'K';
+ document.getElementById('carVisual').innerHTML=carArtwork(c);
+ document.getElementById('serviceCount').textContent=c.services.length;
+ document.getElementById('fuelCount').textContent=c.fuel.length;
+ let total=c.expenses.reduce((s,x)=>s+Number(x.amount||0),0);
+ document.getElementById('expenseTotal').textContent=money(total);
+ document.getElementById('aiDescription').textContent='AI-помощник будет работать с профилем '+c.name+' и его собственной историей.';
+ document.getElementById('serviceCar').textContent=c.name;
+ document.getElementById('fuelCar').textContent=c.name;
+ document.getElementById('expenseCar').textContent=c.name;
+ document.getElementById('aiContext').textContent='CURRENT VEHICLE: '+c.name+' / '+c.subtitle+' / ENGINE: '+(c.engine||'UNKNOWN')+' / MILEAGE: '+(c.mileage??'UNKNOWN')+'. История обслуживания: '+c.services.length+' записей. Заправки: '+c.fuel.length+'. Расходы: '+c.expenses.length+'.';
+ renderRecords('service',c.services);
+ renderRecords('fuel',c.fuel);
+ renderRecords('expense',c.expenses);
+ renderGarage();
+}
+function renderGarage(){
+ document.getElementById('garageList').innerHTML=cars.map(c=>`
+ <button class="vehicle-option ${c.id===activeId?'selected':''}" onclick="selectCar('${c.id}')">
+ <span><b>${c.name}</b><small>${c.subtitle} · ${c.color||'—'}</small></span>
+ <span>${c.id===activeId?'● ACTIVE':'○ SELECT'}</span>
+ </button>`).join('');
+}
+function renderRecords(type,items){
+ const target=document.getElementById(type==='service'?'serviceList':type==='fuel'?'fuelList':'expenseList');
+ if(!items.length){
+  target.innerHTML='<div class="empty">NO DATA AVAILABLE<br>История этого автомобиля пока пуста.<br>Добавь первую запись.</div>';
+  return;
+ }
+ target.innerHTML=items.slice().reverse().map(x=>`
+ <div class="entry">
+ <strong>${x.title||x.description||x.type}</strong>
+ <p>${x.date||''} · ${x.mileage||''} ${x.amount!=null?'· '+money(x.amount):''}</p>
+ <p>${x.description||''}</p>
+ </div>`).join('');
+}
+function openGarage(){
+ document.getElementById('vehicleOptions').innerHTML=cars.map(c=>`
+ <button class="vehicle-option ${c.id===activeId?'selected':''}" onclick="selectCar('${c.id}')">
+ <span><b>${c.name}</b><small>${c.subtitle}</small></span>
+ <span>${c.id===activeId?'●':'○'}</span>
+ </button>`).join('')+
+ '<button class="btn" style="width:100%;margin-top:8px" onclick="closeModal();addVehicle()">+ ADD VEHICLE</button>';
+ document.getElementById('garageModal').classList.add('show');
+}
+function closeModal(){document.getElementById('garageModal').classList.remove('show')}
+function selectCar(id){
+ activeId=id;save();render();closeModal();
+ notify('VEHICLE SWITCHED');
+ showPage('dashboard');
+}
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else{
+  const map={dashboard:0,ai:1,service:2,expenses:3};
+  document.querySelectorAll('nav button')[map[id]??0].classList.add('active');
+ }
+ render();
+ window.scrollTo(0,0);
+}
+function addVehicle(){
+ document.getElementById('addModal').classList.add('show');
+}
+function closeAdd(){document.getElementById('addModal').classList.remove('show')}
+function saveVehicle(){
+ const name=document.getElementById('newName').value.trim().toUpperCase();
+ if(!name){notify('ENTER VEHICLE NAME');return}
+ const id='car_'+Date.now();
+ cars.push({
+  id,name,subtitle:document.getElementById('newModel').value||'MODEL NOT SET',
+  engine:document.getElementById('newEngine').value||'Не указан',
+  mileage:Number(document.getElementById('newMileage').value)||null,
+  color:'NOT SET',image:'',services:[],fuel:[],expenses:[]
+ });
+ activeId=id;save();closeAdd();render();showPage('dashboard');
+ ['newName','newModel','newEngine','newMileage'].forEach(x=>document.getElementById(x).value='');
+ notify('VEHICLE ADDED');
+}
+function addRecord(type){
+ const c=current();
+ let title=prompt(type==='service'?'Что обслуживали?':type==='fuel'?'Тип топлива / заправка':'На что потратили деньги?');
+ if(!title)return;
+ const date=prompt('Дата записи (например, 15.12.2026)','15.12.2026')||'';
+ const amount=type==='service'||type==='fuel'||type==='expense'?Number(prompt('Сумма в рублях','0'))||0:0;
+ const mileage=prompt('Пробег автомобиля (км)',c.mileage??'')||'';
+ const record={title,date,amount,mileage:mileage?mileage+' км':'',description:''};
+ if(type==='service')c.services.push(record);
+ if(type==='fuel')c.fuel.push(record);
+ if(type==='expense')c.expenses.push(record);
+ save();render();notify('RECORD SAVED');
+}
+render();
 </script>
 </body>
+</html>
+
 </html>
